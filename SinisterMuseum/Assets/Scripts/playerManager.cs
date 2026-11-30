@@ -4,6 +4,19 @@ using System.Collections.Generic;
 
 public class playerManager : MonoBehaviour
 {
+    //public static playerManager Instance { get; private set; }
+    //void Awake()
+    //{
+    //    if (Instance == null)
+    //    {
+    //        Instance = this;
+    //        DontDestroyOnLoad(gameObject);
+    //    }
+    //    else
+    //    {
+    //        Destroy(gameObject);
+    //    }
+    //}
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private Transform[] spawnPoint;
     [SerializeField] private float spawns=0;
