@@ -1189,6 +1189,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1089418499 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8344109526244112836, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+  m_PrefabInstance: {fileID: 1729371197}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1164418430
 GameObject:
   m_ObjectHideFlags: 0
@@ -1833,7 +1838,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8a39674d29daa24686eb7b2f5a7307d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReStartButton
-  SceneName: 
 --- !u!222 &1621581719
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2023,6 +2027,42 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 525977587}
     m_Modifications:
+    - target: {fileID: 3322763112117016714, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Size.x
+      value: 2.1221395
+      objectReference: {fileID: 0}
+    - target: {fileID: 3322763112117016714, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Center.x
+      value: -14.015787
+      objectReference: {fileID: 0}
+    - target: {fileID: 3322763112117016714, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Center.y
+      value: -1.618656
+      objectReference: {fileID: 0}
+    - target: {fileID: 3333477240663377884, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Size.y
+      value: 2.065104
+      objectReference: {fileID: 0}
+    - target: {fileID: 3333477240663377884, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Center.x
+      value: 0.89202285
+      objectReference: {fileID: 0}
+    - target: {fileID: 3333477240663377884, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Center.y
+      value: 8.710796
+      objectReference: {fileID: 0}
+    - target: {fileID: 6608427865906465293, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Size.y
+      value: 2.5119555
+      objectReference: {fileID: 0}
+    - target: {fileID: 6608427865906465293, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Center.x
+      value: 0.87690806
+      objectReference: {fileID: 0}
+    - target: {fileID: 6608427865906465293, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Center.y
+      value: -11.367322
+      objectReference: {fileID: 0}
     - target: {fileID: 7551629578940454929, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -2071,16 +2111,52 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9194041806524278677, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Size.x
+      value: 1.8254066
+      objectReference: {fileID: 0}
+    - target: {fileID: 9194041806524278677, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Center.x
+      value: 15.856664
+      objectReference: {fileID: 0}
+    - target: {fileID: 9194041806524278677, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      propertyPath: m_Center.y
+      value: -1.605853
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8344109526244112836, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1729371205}
   m_SourcePrefab: {fileID: 100100000, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
 --- !u!4 &1729371198 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8685169664257155966, guid: 16913b21f67e714419a013bcd8b7a83d, type: 3}
   m_PrefabInstance: {fileID: 1729371197}
   m_PrefabAsset: {fileID: 0}
+--- !u!65 &1729371205
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089418499}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 30.748814, y: 25.04476, z: 4.395845}
+  m_Center: {x: 0.7163618, y: -1.7691137, z: 7.455348}
 --- !u!1 &1951632623
 GameObject:
   m_ObjectHideFlags: 0
@@ -2559,7 +2635,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7ba4dcb20e0bad4784e7ef400936042, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuButton
-  SceneName: 
 --- !u!222 &2022366222
 CanvasRenderer:
   m_ObjectHideFlags: 0

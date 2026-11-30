@@ -198,7 +198,7 @@ MonoBehaviour:
   acceleration: 20
   deceleration: 30
   rotationSpeed: 10
-  jumpHeight: 3
+  jumpHeight: 1
   sprintSpeed: 10
   maxStamina: 50
   currentStamina: 50
