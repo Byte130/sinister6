@@ -887,6 +887,7 @@ GameObject:
   - component: {fileID: 6452187337980306831}
   - component: {fileID: 7936782524202215978}
   - component: {fileID: 5314787344481066720}
+  - component: {fileID: 7936782524202215979}
   m_Layer: 0
   m_Name: Pilaar_Final
   m_TagString: Untagged
@@ -917,6 +918,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5963072251525250869}
   m_Mesh: {fileID: -1861113710854043523, guid: 2e97a00116fa23649a30ca6ad93e6df5, type: 3}
+--- !u!65 &7936782524202215979
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5963072251525250869}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.238884, y: 2.587045, z: 1.2195506}
+  m_Center: {x: 0.018817902, y: 1.2935225, z: -0.055578798}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
