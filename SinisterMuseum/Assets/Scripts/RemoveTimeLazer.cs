@@ -8,6 +8,8 @@ public class RemoveTimeLazer : MonoBehaviour
     float SpawnTimer = 0;
     [SerializeField] float MaxSpawnTime = 20;
 
+    bool TimerIsTrue = true;
+
     private void Start()
     {
         Lazer.SetActive(false);
@@ -15,10 +17,14 @@ public class RemoveTimeLazer : MonoBehaviour
 
     private void Update()
     {
-        SpawnTimer += Time.deltaTime;
+        if (TimerIsTrue == true)
+        {
+            SpawnTimer += Time.deltaTime;
+        }
         if (SpawnTimer >= MaxSpawnTime) 
         {
           Lazer.SetActive(true);
+          TimerIsTrue = false;
         }
     }
 }

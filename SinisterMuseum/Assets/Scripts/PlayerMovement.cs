@@ -374,6 +374,12 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.useGravity = true;
         }
+
+        if (collision.gameObject.CompareTag("Lazer"))
+        {
+
+            collision.gameObject.SetActive(false);
+        }
     }
 
     public void TeamSelect(bool isTeam)

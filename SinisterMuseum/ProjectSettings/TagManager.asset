@@ -8,6 +8,7 @@ TagManager:
   - Gem
   - object/wall
   - invinsible
+  - Lazer
   layers:
   - Default
   - TransparentFX
