@@ -12,6 +12,11 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         timeLimit = Random.Range(45f, 75f);
+        clock_rotation[] clockRotations = FindObjectsOfType<clock_rotation>();
+        foreach (clock_rotation clockRotation in clockRotations)
+        {
+            clockRotation.GetRotateTime(timeLimit);
+        }
         PauseMenu.SetActive(false);
     }
 

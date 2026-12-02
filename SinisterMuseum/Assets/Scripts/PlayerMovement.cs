@@ -77,8 +77,10 @@ public class PlayerMovement : MonoBehaviour
         rb.useGravity = false;
 
         FollowTargets followTargets = Camera.main.GetComponent<FollowTargets>();
-        followTargets.AddTarget(transform);
-
+        if (followTargets != null)
+        {
+            followTargets.AddTarget(transform);
+        }
     }
 
     private void Update()
