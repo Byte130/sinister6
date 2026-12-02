@@ -5,7 +5,7 @@ public class RemoveTimeLazer : MonoBehaviour
 
     [SerializeField] GameObject Lazer;
 
-    float SpawnTimer = 0;
+    [SerializeField ]float SpawnTimer = 0;
     [SerializeField] float MaxSpawnTime = 20;
 
     bool TimerIsTrue = true;
@@ -25,6 +25,10 @@ public class RemoveTimeLazer : MonoBehaviour
         {
           Lazer.SetActive(true);
           TimerIsTrue = false;
+        }
+        if (TimerIsTrue == false) 
+        {
+            SpawnTimer = 0;
         }
     }
 }
