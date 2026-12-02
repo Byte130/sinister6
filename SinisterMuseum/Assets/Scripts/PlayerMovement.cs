@@ -377,7 +377,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Lazer"))
         {
-
+            Debug.Log("Player " + team + " hit the lazer and lost the gem!");
             collision.gameObject.SetActive(false);
         }
     }
