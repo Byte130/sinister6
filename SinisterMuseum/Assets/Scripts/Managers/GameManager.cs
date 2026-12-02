@@ -3,8 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] float timer = 0f;
-    [SerializeField] float timeLimit;
+    [SerializeField] public float timer = 0f;
+    [SerializeField] public float timeLimit;
 
 
     public GameObject PauseMenu;
