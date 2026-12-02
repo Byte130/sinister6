@@ -349,7 +349,7 @@ public class PlayerMovement : MonoBehaviour
         return playerInput.actions["Move"].ReadValue<Vector2>().magnitude > 0.1f;
     }
 
-    private void OnCollisionEnter(Collision collision)
+    public void OnCollisionEnter(Collision collision)
     {
         if (isDashingActive && collision.gameObject.CompareTag("object/wall"))
         {
@@ -380,6 +380,12 @@ public class PlayerMovement : MonoBehaviour
         if (collision.gameObject.CompareTag("Lazer"))
         {
             collision.gameObject.SetActive(false);
+
+            GameManager gameManager = FindObjectOfType<GameManager>();
+            if (gameManager != null)
+            {
+                gameManager.timer -= 10;
+            }
         }
     }
 
