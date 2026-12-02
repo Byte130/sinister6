@@ -19,8 +19,8 @@ public class playerManager : MonoBehaviour
     //}
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private Transform[] spawnPoint;
-    [SerializeField] private float spawns=0;
-    [SerializeField] private float maxPlayers = 4;
+    [SerializeField] private int spawns=0;
+    [SerializeField] private int maxPlayers = 4;
 
     private Dictionary<Gamepad, GameObject> gamepadToPlayer = new Dictionary<Gamepad, GameObject>();
     private Dictionary<Gamepad, int> gamepadToSpawnIndex = new Dictionary<Gamepad, int>();
@@ -70,6 +70,7 @@ public class playerManager : MonoBehaviour
         {
             playerInput.SwitchCurrentControlScheme("Gamepad", gamePad);
             playerInput.camera = Camera.main;
+            spawns++;
         }
         
         // Determine team based on spawn index (0-1: false, 2-3: true)
