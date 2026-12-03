@@ -1555,10 +1555,10 @@ MonoBehaviour:
   - {fileID: 1974195008}
   - {fileID: 639954240}
   cosmeticMasks:
-  - {fileID: 919132149155446097, guid: 8b931614405ca50479e4d01f656ef22d, type: 3}
-  - {fileID: 919132149155446097, guid: f56000045dfaeb642b9a34c307e716bc, type: 3}
-  - {fileID: 919132149155446097, guid: 636b341520fb9f8468a5c70f1fa93eac, type: 3}
-  - {fileID: 919132149155446097, guid: fd6449f3402206c4fac0e67d1a5d929f, type: 3}
+  - {fileID: 2933163951997037486, guid: 30355f8e69d43d34bbcb08e78a7d40b5, type: 3}
+  - {fileID: 2926033085949310891, guid: 3b807f1c2711a3b4c8811cc7a3f3ce54, type: 3}
+  - {fileID: 3209341783877231575, guid: d8e1d6de86ba5ac4cb77e5e4988c6924, type: 3}
+  - {fileID: 3722362244663763634, guid: e633ae51e9460294aa7df4cc4639f068, type: 3}
   spawns: 0
   maxPlayers: 4
   playerDataList: []
