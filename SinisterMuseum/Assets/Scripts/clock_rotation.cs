@@ -30,7 +30,7 @@ public class clock_rotation : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
             float rotationAmount = 360f * t;
-            transform.localRotation = startRotation * Quaternion.Euler(0f, 0f, rotationAmount);
+            transform.localRotation = startRotation * Quaternion.Euler(0f, 0f, -rotationAmount);
             yield return null;
         }
 

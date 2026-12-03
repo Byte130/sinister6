@@ -69,6 +69,11 @@ public class PlayerMovement : MonoBehaviour
     bool jumpRequested;
     bool throwingGemRequested;
 
+    private void Awake()
+    {
+        DontDestroyOnLoad(gameObject);
+    }
+
     private void Start()
     {
         rb = GetComponent<Rigidbody>();

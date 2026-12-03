@@ -2,6 +2,16 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
+[System.Serializable]
+public class PlayerData
+{
+    public int GamepadIndex { get; set; }
+    public int SpawnIndex { get; set; }
+    public int MaskIndex { get; set; }
+    public bool TeamValue { get; set; }
+    public GameObject PlayerObject { get; set; }
+}
+
 public class playerManager : MonoBehaviour
 {
     public static playerManager Instance { get; private set; }
@@ -20,14 +30,13 @@ public class playerManager : MonoBehaviour
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private Transform[] spawnPoint;
     [SerializeField] private GameObject[] cosmeticMasks;
-    [SerializeField] private int spawns=0;
+    [SerializeField] private int spawns = 0;
     [SerializeField] private int maxPlayers = 4;
+    public List<PlayerData> playerDataList = new List<PlayerData>();
     public List<GameObject> players = new List<GameObject>();
     private GameObject[] playersArray;
 
-    private Dictionary<Gamepad, GameObject> gamepadToPlayer = new Dictionary<Gamepad, GameObject>();
-    private Dictionary<Gamepad, int> gamepadToSpawnIndex = new Dictionary<Gamepad, int>();
-    private Dictionary<Gamepad, int> gamepadToMaskIndex = new Dictionary<Gamepad, int>();
+    private Dictionary<Gamepad, PlayerData> gamepadToPlayerData = new Dictionary<Gamepad, PlayerData>();
     private bool[] spawnPointOccupied;
 
     void Start()
@@ -41,12 +50,12 @@ public class playerManager : MonoBehaviour
             return;
         foreach (var gamePad in Gamepad.all)
         {
-            if (gamePad != null && gamePad.startButton.wasPressedThisFrame && !gamepadToPlayer.ContainsKey(gamePad) && spawns < maxPlayers)
+            if (gamePad != null && gamePad.startButton.wasPressedThisFrame && !gamepadToPlayerData.ContainsKey(gamePad) && spawns < maxPlayers)
             {
                 SpawnPlayer(gamePad);
             }
             
-            if (gamePad != null && gamepadToPlayer.ContainsKey(gamePad) && cosmeticMasks.Length > 0)
+            if (gamePad != null && gamepadToPlayerData.ContainsKey(gamePad) && cosmeticMasks.Length > 0)
             {
                 if (gamePad.dpad.left.wasPressedThisFrame)
                 {
@@ -76,9 +85,7 @@ public class playerManager : MonoBehaviour
         if (availableSpawnIndices.Count == 0) return;
         
         int availableSpawnIndex = availableSpawnIndices[Random.Range(0, availableSpawnIndices.Count)];
-        
         Transform spawnLocation = spawnPoint[availableSpawnIndex];
-        
         GameObject newPlayer = Instantiate(playerPrefab, spawnLocation.position, Quaternion.identity);
         
         var playerInput = newPlayer.GetComponent<PlayerInput>();
@@ -86,8 +93,6 @@ public class playerManager : MonoBehaviour
         {
             playerInput.SwitchCurrentControlScheme("Gamepad", gamePad);
             playerInput.camera = Camera.main;
-            spawns++;
-            players.Add(newPlayer);
         }
         
         bool teamValue = availableSpawnIndex >= 2;
@@ -97,11 +102,31 @@ public class playerManager : MonoBehaviour
             playerMovement.TeamSelect(teamValue);
         }
         
-        gamepadToPlayer[gamePad] = newPlayer;
-        gamepadToSpawnIndex[gamePad] = availableSpawnIndex;
-        gamepadToMaskIndex[gamePad] = 0;
-        spawnPointOccupied[availableSpawnIndex] = true;
+        int gamepadIndex = -1;
+        for (int i = 0; i < Gamepad.all.Count; i++)
+        {
+            if (Gamepad.all[i] == gamePad)
+            {
+                gamepadIndex = i;
+                break;
+            }
+        }
+
+        PlayerData newPlayerData = new PlayerData
+        {
+            GamepadIndex = gamepadIndex,
+            SpawnIndex = availableSpawnIndex,
+            MaskIndex = 0,
+            TeamValue = teamValue,
+            PlayerObject = newPlayer
+        };
         
+        gamepadToPlayerData[gamePad] = newPlayerData;
+        playerDataList.Add(newPlayerData);
+        spawnPointOccupied[availableSpawnIndex] = true;
+        spawns++;
+        players.Add(newPlayer);
+        UpdatePlayersArray();
         if (cosmeticMasks.Length > 0)
         {
             EquipMask(newPlayer, cosmeticMasks[0]);
@@ -110,14 +135,13 @@ public class playerManager : MonoBehaviour
 
     private void CycleMask(Gamepad gamePad, int direction)
     {
-        if (!gamepadToMaskIndex.ContainsKey(gamePad)) return;
+        if (!gamepadToPlayerData.ContainsKey(gamePad)) return;
         
-        int currentMaskIndex = gamepadToMaskIndex[gamePad];
-        int newMaskIndex = (currentMaskIndex + direction + cosmeticMasks.Length) % cosmeticMasks.Length;
-        gamepadToMaskIndex[gamePad] = newMaskIndex;
+        PlayerData playerData = gamepadToPlayerData[gamePad];
+        int newMaskIndex = (playerData.MaskIndex + direction + cosmeticMasks.Length) % cosmeticMasks.Length;
+        playerData.MaskIndex = newMaskIndex;
         
-        GameObject player = gamepadToPlayer[gamePad];
-        EquipMask(player, cosmeticMasks[newMaskIndex]);
+        EquipMask(playerData.PlayerObject, cosmeticMasks[newMaskIndex]);
     }
 
     private void EquipMask(GameObject player, GameObject maskPrefab)
@@ -132,30 +156,38 @@ public class playerManager : MonoBehaviour
             Instantiate(maskPrefab, maskSlot);
         }
     }
+
     public void givePlayers()
     {
-        spawn2 playerspawner= FindFirstObjectByType<spawn2>();
+        spawn2 playerspawner = FindFirstObjectByType<spawn2>();
         playerspawner.getplayers(players);
-    }
-
-
-    public void OnPlayerJoined()
-    {
-        Debug.Log("Player Joined");
-        spawns++;
     }
 
     public void OnPlayerLeft(Gamepad gamePad)
     {
-        Debug.Log("Player Left");
-        if (gamepadToSpawnIndex.ContainsKey(gamePad))
+        if (gamepadToPlayerData.ContainsKey(gamePad))
         {
-            spawnPointOccupied[gamepadToSpawnIndex[gamePad]] = false;
-            gamepadToSpawnIndex.Remove(gamePad);
+            PlayerData playerData = gamepadToPlayerData[gamePad];
+            spawnPointOccupied[playerData.SpawnIndex] = false;
+            playerDataList.Remove(playerData);
+            gamepadToPlayerData.Remove(gamePad);
+            players.Remove(playerData.PlayerObject);
+            spawns--;
         }
-        gamepadToMaskIndex.Remove(gamePad);
-        gamepadToPlayer.Remove(gamePad);
-        spawns--;
+    }
+
+    public GameObject[] GetPlayersArray()
+    {
+        return playersArray;
+    }
+
+    public void GiveSpawnPoints(List<GameObject> locations)
+    {
+        spawnPoint = new Transform[locations.Count];
+        for (int i = 0; i < locations.Count; i++)
+        {
+            spawnPoint[i] = locations[i].transform;
+        }
     }
 
     private void UpdatePlayersArray()
