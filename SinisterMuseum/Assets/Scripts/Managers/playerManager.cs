@@ -74,10 +74,6 @@ public class playerManager : MonoBehaviour
                 {
                     CycleMask(gamePad, 1);
                 }
-                else if (gamePad.rightTrigger.ReadValue() > 0.5f)
-                {
-                    CycleMask(gamePad, 1);
-                }
             }
         }
     }
@@ -159,7 +155,8 @@ public class playerManager : MonoBehaviour
 
     private void EquipMask(GameObject player, GameObject maskPrefab)
     {
-        Transform maskSlot = player.transform.Find("MaskSlot");
+        Debug.Log($"Equipping mask {maskPrefab.name} to player {player.name}");
+        Transform maskSlot = player.transform.Find("No_Mask_Character_Base_Model_Finish/MaskSlot");
         if (maskSlot != null)
         {
             foreach (Transform child in maskSlot)
