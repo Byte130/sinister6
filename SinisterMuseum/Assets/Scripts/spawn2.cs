@@ -28,6 +28,8 @@ public class spawn2 : MonoBehaviour
                 Transform spawnPoint = spawnpoints[i].transform;
                 playerObject.transform.position = spawnPoint.position;
                 playerObject.transform.rotation = spawnPoint.rotation;
+                FollowTargets follow = FindFirstObjectByType<FollowTargets>();
+                follow.getPlayerTarget(playerObject.transform);
             }
             else if (i >= spawnpoints.Count)
             {

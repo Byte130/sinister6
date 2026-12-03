@@ -77,4 +77,9 @@ public class FollowTargets : MonoBehaviour
             }
         }
     }
+
+    public void getPlayerTarget(Transform player)
+    {
+        targets.Add(player);
+    }
 }

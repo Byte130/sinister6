@@ -73,7 +73,7 @@ public class PlayerMovement : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);
     }
-
+        
     private void Start()
     {
         rb = GetComponent<Rigidbody>();

@@ -1554,7 +1554,9 @@ MonoBehaviour:
   - {fileID: 1361716219}
   - {fileID: 1974195008}
   - {fileID: 639954240}
-  cosmeticMasks: []
+  cosmeticMasks:
+  - {fileID: 919132149155446097, guid: 8b931614405ca50479e4d01f656ef22d, type: 3}
+  - {fileID: 919132149155446097, guid: f56000045dfaeb642b9a34c307e716bc, type: 3}
   spawns: 0
   maxPlayers: 4
   playerDataList: []

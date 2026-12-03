@@ -39,6 +39,9 @@ public class playerManager : MonoBehaviour
     private Dictionary<Gamepad, PlayerData> gamepadToPlayerData = new Dictionary<Gamepad, PlayerData>();
     private bool[] spawnPointOccupied;
 
+    private List<GameObject> maskPrefabs = new List<GameObject>();
+    private int currentMaskIndex = 0;
+
     void Start()
     {
         spawnPointOccupied = new bool[spawnPoint.Length];
@@ -48,20 +51,30 @@ public class playerManager : MonoBehaviour
     {
         if (Gamepad.all.Count == 0)
             return;
+        
         foreach (var gamePad in Gamepad.all)
         {
-            if (gamePad != null && gamePad.startButton.wasPressedThisFrame && !gamepadToPlayerData.ContainsKey(gamePad) && spawns < maxPlayers)
+            if (gamePad == null)
+                continue;
+            
+            // Spawn player on start button press
+            if (gamePad.startButton.wasPressedThisFrame && !gamepadToPlayerData.ContainsKey(gamePad) && spawns < maxPlayers)
             {
                 SpawnPlayer(gamePad);
             }
             
-            if (gamePad != null && gamepadToPlayerData.ContainsKey(gamePad) && cosmeticMasks.Length > 0)
+            // Cycle masks if player is spawned
+            if (gamepadToPlayerData.ContainsKey(gamePad) && cosmeticMasks.Length > 0)
             {
                 if (gamePad.dpad.left.wasPressedThisFrame)
                 {
                     CycleMask(gamePad, -1);
                 }
                 else if (gamePad.dpad.right.wasPressedThisFrame)
+                {
+                    CycleMask(gamePad, 1);
+                }
+                else if (gamePad.rightTrigger.ReadValue() > 0.5f)
                 {
                     CycleMask(gamePad, 1);
                 }
@@ -153,7 +166,9 @@ public class playerManager : MonoBehaviour
             {
                 Destroy(child.gameObject);
             }
-            Instantiate(maskPrefab, maskSlot);
+            GameObject newMask = Instantiate(maskPrefab, maskSlot);
+            newMask.transform.localPosition = Vector3.zero;
+            newMask.transform.localRotation = Quaternion.identity;
         }
     }
 
