@@ -1620,7 +1620,7 @@ MonoBehaviour:
   - {fileID: 2933163951997037486, guid: 30355f8e69d43d34bbcb08e78a7d40b5, type: 3}
   - {fileID: 2926033085949310891, guid: 3b807f1c2711a3b4c8811cc7a3f3ce54, type: 3}
   - {fileID: 3209341783877231575, guid: d8e1d6de86ba5ac4cb77e5e4988c6924, type: 3}
-  - {fileID: 3722362244663763634, guid: e633ae51e9460294aa7df4cc4639f068, type: 3}
+  - {fileID: 8737956416574155553, guid: 24995d475eeca0543bb7ca563c9caf67, type: 3}
   spawns: 0
   maxPlayers: 4
   playerDataList: []
