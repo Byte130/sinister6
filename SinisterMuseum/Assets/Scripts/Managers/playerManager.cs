@@ -230,4 +230,9 @@ public class playerManager : MonoBehaviour
     {
         canSwapMask = false;
     }
+    public void allowMask()
+    {
+        canSwapMask = true;
+    } 
+    
 }
