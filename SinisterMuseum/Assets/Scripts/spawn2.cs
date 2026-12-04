@@ -10,6 +10,7 @@ public class spawn2 : MonoBehaviour
         playerManager playerManager = FindObjectOfType<playerManager>();
         playerManager.GiveSpawnPoints(spawnpoints);
         playerManager.givePlayers();
+        playerManager.dontAllowMask();
     }
 
     void Update()

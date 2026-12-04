@@ -39,6 +39,7 @@ public class playerManager : MonoBehaviour
     private Dictionary<Gamepad, PlayerData> gamepadToPlayerData = new Dictionary<Gamepad, PlayerData>();
     private bool[] spawnPointOccupied;
 
+    public bool canSwapMask = true;
     private List<GameObject> maskPrefabs = new List<GameObject>();
     private int currentMaskIndex = 0;
 
@@ -144,13 +145,16 @@ public class playerManager : MonoBehaviour
 
     private void CycleMask(Gamepad gamePad, int direction)
     {
-        if (!gamepadToPlayerData.ContainsKey(gamePad)) return;
-        
-        PlayerData playerData = gamepadToPlayerData[gamePad];
-        int newMaskIndex = (playerData.MaskIndex + direction + cosmeticMasks.Length) % cosmeticMasks.Length;
-        playerData.MaskIndex = newMaskIndex;
-        
-        EquipMask(playerData.PlayerObject, cosmeticMasks[newMaskIndex]);
+        if (canSwapMask == true)
+        {
+            if (gamepadToPlayerData.ContainsKey(gamePad)) {
+
+            PlayerData playerData = gamepadToPlayerData[gamePad];
+            int newMaskIndex = (playerData.MaskIndex + direction + cosmeticMasks.Length) % cosmeticMasks.Length;
+            playerData.MaskIndex = newMaskIndex;
+            EquipMask(playerData.PlayerObject, cosmeticMasks[newMaskIndex]);
+            }
+        }
     }
 
     private void EquipMask(GameObject player, GameObject maskPrefab)
@@ -205,5 +209,25 @@ public class playerManager : MonoBehaviour
     private void UpdatePlayersArray()
     {
         playersArray = players.ToArray();
+    }
+    public void ResetPlayerData()
+    {
+        foreach (var playerData in playerDataList)
+        {
+            if (playerData.PlayerObject != null)
+            {
+                Destroy(playerData.PlayerObject);
+            }
+        }
+        playerDataList.Clear();
+        gamepadToPlayerData.Clear();
+        spawnPointOccupied = new bool[spawnPoint.Length];
+        spawns = 0;
+        players.Clear();
+        UpdatePlayersArray();
+    }
+    public void dontAllowMask()
+    {
+        canSwapMask = false;
     }
 }
