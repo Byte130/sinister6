@@ -11,6 +11,15 @@ public class spawn2 : MonoBehaviour
         playerManager.GiveSpawnPoints(spawnpoints);
         playerManager.givePlayers();
         playerManager.dontAllowMask();
+        
+        // Teleport players to spawn locations
+        for (int i = 0; i < spawnpoints.Count; i++)
+        {
+            if (i < playerManager.players.Count)
+            {
+                playerManager.players[i].transform.position = spawnpoints[i].transform.position;
+            }
+        }
     }
 
     void Update()
