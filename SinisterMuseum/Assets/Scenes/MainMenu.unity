@@ -1610,7 +1610,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29e8c5c7a6b3c0748be9ea57ac0fee6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  playerPrefab: {fileID: 4475370751837878299, guid: f7b26eb883735f541b57c0fa36436095, type: 3}
+  playerPrefabBlue: {fileID: 8543829529626839259, guid: 2ad0ba96aa052d04ba15e2486822b74e, type: 3}
+  playerPrefabRed: {fileID: 5818059500464049716, guid: 0b3173891c561c44390ef857fd7d8d1e, type: 3}
   spawnPoint:
   - {fileID: 545957206}
   - {fileID: 1361716219}

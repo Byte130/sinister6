@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using System.Collections;
 
 [System.Serializable]
 public class PlayerData
@@ -27,7 +28,8 @@ public class playerManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    [SerializeField] private GameObject playerPrefab;
+    [SerializeField] private GameObject playerPrefabBlue;
+    [SerializeField] private GameObject playerPrefabRed;
     [SerializeField] private Transform[] spawnPoint;
     [SerializeField] private GameObject[] cosmeticMasks;
     [SerializeField] private int spawns = 0;
@@ -95,21 +97,31 @@ public class playerManager : MonoBehaviour
         if (availableSpawnIndices.Count == 0) return;
         
         int availableSpawnIndex = availableSpawnIndices[Random.Range(0, availableSpawnIndices.Count)];
+        
         Transform spawnLocation = spawnPoint[availableSpawnIndex];
+        
+        StartCoroutine(PromptTeamSelectionAndSpawn(gamePad, availableSpawnIndex, spawnLocation));
+    }
+
+    private IEnumerator PromptTeamSelectionAndSpawn(Gamepad gamePad, int spawnIndex, Transform spawnLocation)
+    {
+        // Determine team based on spawn point
+        bool teamValue = spawnIndex % 2 == 0;
+        
+        GameObject playerPrefab = teamValue ? playerPrefabBlue : playerPrefabRed;
         GameObject newPlayer = Instantiate(playerPrefab, spawnLocation.position, Quaternion.identity);
+        
+        var playerMovement = newPlayer.GetComponent<PlayerMovement>();
+        if (playerMovement != null)
+        {
+            playerMovement.TeamSelect(teamValue);
+        }
         
         var playerInput = newPlayer.GetComponent<PlayerInput>();
         if (playerInput != null)
         {
             playerInput.SwitchCurrentControlScheme("Gamepad", gamePad);
             playerInput.camera = Camera.main;
-        }
-        
-        bool teamValue = availableSpawnIndex >= 2;
-        var playerMovement = newPlayer.GetComponent<PlayerMovement>();
-        if (playerMovement != null)
-        {
-            playerMovement.TeamSelect(teamValue);
         }
         
         int gamepadIndex = -1;
@@ -125,7 +137,7 @@ public class playerManager : MonoBehaviour
         PlayerData newPlayerData = new PlayerData
         {
             GamepadIndex = gamepadIndex,
-            SpawnIndex = availableSpawnIndex,
+            SpawnIndex = spawnIndex,
             MaskIndex = 0,
             TeamValue = teamValue,
             PlayerObject = newPlayer
@@ -133,7 +145,7 @@ public class playerManager : MonoBehaviour
         
         gamepadToPlayerData[gamePad] = newPlayerData;
         playerDataList.Add(newPlayerData);
-        spawnPointOccupied[availableSpawnIndex] = true;
+        spawnPointOccupied[spawnIndex] = true;
         spawns++;
         players.Add(newPlayer);
         UpdatePlayersArray();
@@ -141,6 +153,16 @@ public class playerManager : MonoBehaviour
         {
             EquipMask(newPlayer, cosmeticMasks[0]);
         }
+        
+        yield break;
+    }
+
+    private IEnumerator GetTeamSelection(Gamepad gamePad, System.Action<bool> onTeamSelected)
+    {
+        // TODO: Display team selection UI
+        // Wait for player to select team (true or false)
+        // Call onTeamSelected with the selected team value
+        yield return null;
     }
 
     private void CycleMask(Gamepad gamePad, int direction)
