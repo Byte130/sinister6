@@ -14,13 +14,14 @@ public class spawn2 : MonoBehaviour
         // Teleport players to spawn locations
         for (int i = 0; i < spawnpoints.Count; i++)
         {
+            Debug.Log($"Teleporting player {i} to spawn point {spawnpoints[i].name}");
             if (i < playerManager.players.Count)
             {
                 playerManager.players[i].transform.position = spawnpoints[i].transform.position;
                 playerManager.players[i].transform.rotation = spawnpoints[i].transform.rotation;
-                
+                Debug.Log($"Player {i} teleported to {spawnpoints[i].name}");   
                 // Turn off hasGem or call reset method
-                playerManager.players[i].GetComponent<PlayerMovement>()?.ResetPlayer();
+                playerManager.players[i].GetComponent<PlayerMovement>()?.ResetPlayer(); 
             }
         }
     }

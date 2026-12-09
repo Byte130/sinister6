@@ -1619,7 +1619,7 @@ MonoBehaviour:
   - {fileID: 639954240}
   cosmeticMasks:
   - {fileID: 2933163951997037486, guid: 30355f8e69d43d34bbcb08e78a7d40b5, type: 3}
-  - {fileID: 2926033085949310891, guid: 3b807f1c2711a3b4c8811cc7a3f3ce54, type: 3}
+  - {fileID: 4348618421049341377, guid: 269f39f7bac184e4a948dadf71f15ca4, type: 3}
   - {fileID: 3209341783877231575, guid: d8e1d6de86ba5ac4cb77e5e4988c6924, type: 3}
   - {fileID: 8737956416574155553, guid: 24995d475eeca0543bb7ca563c9caf67, type: 3}
   spawns: 0
