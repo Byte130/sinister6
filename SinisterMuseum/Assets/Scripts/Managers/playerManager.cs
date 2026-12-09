@@ -157,13 +157,6 @@ public class playerManager : MonoBehaviour
         yield break;
     }
 
-    private IEnumerator GetTeamSelection(Gamepad gamePad, System.Action<bool> onTeamSelected)
-    {
-        // TODO: Display team selection UI
-        // Wait for player to select team (true or false)
-        // Call onTeamSelected with the selected team value
-        yield return null;
-    }
 
     private void CycleMask(Gamepad gamePad, int direction)
     {
@@ -255,6 +248,6 @@ public class playerManager : MonoBehaviour
     public void allowMask()
     {
         canSwapMask = true;
-    } 
+    }
     
 }
