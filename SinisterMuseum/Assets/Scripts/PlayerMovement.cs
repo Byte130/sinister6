@@ -408,6 +408,23 @@ public class PlayerMovement : MonoBehaviour
         return (hasGem, team);
     }
 
+    public void ResetPlayer()
+    {
+        hasGem = false;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.constraints = RigidbodyConstraints.None;
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
+        isStunned = false;
+        isDashingActive = false;
+        invinsibleTimer = 0f;
+        stunnedTimer = 0f;
+        dashCooldownTimer = 0f;
+        canDash = true;
+        currentStamina = maxStamina;
+    }
+
+
     private void OnDrawGizmosSelected()
     {
         float dashStunRadius = 1.5f;

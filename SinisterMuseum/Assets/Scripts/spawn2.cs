@@ -4,7 +4,6 @@ using System.Collections.Generic;
 public class spawn2 : MonoBehaviour
 {
     [SerializeField] private List<GameObject> spawnpoints;
-    
     void Start()
     {
         playerManager playerManager = FindObjectOfType<playerManager>();
@@ -18,6 +17,10 @@ public class spawn2 : MonoBehaviour
             if (i < playerManager.players.Count)
             {
                 playerManager.players[i].transform.position = spawnpoints[i].transform.position;
+                playerManager.players[i].transform.rotation = spawnpoints[i].transform.rotation;
+                
+                // Turn off hasGem or call reset method
+                playerManager.players[i].GetComponent<PlayerMovement>()?.ResetPlayer();
             }
         }
     }
