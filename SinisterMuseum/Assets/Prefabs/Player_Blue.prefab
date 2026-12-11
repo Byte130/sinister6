@@ -1735,6 +1735,7 @@ GameObject:
   - component: {fileID: 6449397327105831563}
   - component: {fileID: 5236032543773852742}
   - component: {fileID: 269272839926265774}
+  - component: {fileID: 6868548568246114630}
   m_Layer: 7
   m_Name: Player_Blue
   m_TagString: Player
@@ -1941,6 +1942,28 @@ MonoBehaviour:
   dashMaxCooldown: 1.3
   dashCooldownTimer: 0
   canDash: 1
+--- !u!95 &6868548568246114630
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8543829529626839259}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 27f21c9278f2ada428594a2e9ccf8476, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8677506870193687788
 GameObject:
   m_ObjectHideFlags: 0
