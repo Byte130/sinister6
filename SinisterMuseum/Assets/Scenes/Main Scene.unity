@@ -2928,6 +2928,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Round_Heigth_Platform
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5adef16a869e76d4cadb4ae036626227, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
