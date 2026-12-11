@@ -1126,7 +1126,7 @@ MonoBehaviour:
   smoothTime: 0.5
   velocity: {x: 0, y: 0, z: 0}
   minZoom: 90
-  maxZoom: 70
+  maxZoom: 90
 --- !u!1 &351551344
 GameObject:
   m_ObjectHideFlags: 0
