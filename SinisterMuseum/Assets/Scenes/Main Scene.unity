@@ -2825,20 +2825,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 7057729289478697744, guid: 0b3173891c561c44390ef857fd7d8d1e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1951632627}
+    m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6068257499701947499, guid: 0b3173891c561c44390ef857fd7d8d1e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 622243442}
   m_SourcePrefab: {fileID: 100100000, guid: 0b3173891c561c44390ef857fd7d8d1e, type: 3}
---- !u!4 &1104304827 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7057729289478697744, guid: 0b3173891c561c44390ef857fd7d8d1e, type: 3}
-  m_PrefabInstance: {fileID: 1104304826}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1164418430
 GameObject:
   m_ObjectHideFlags: 0
@@ -4399,7 +4391,7 @@ RectTransform:
   m_Children:
   - {fileID: 1684701937}
   - {fileID: 905386156}
-  m_Father: {fileID: 1104304827}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -5766,6 +5758,7 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 1286847100}
+  - {fileID: 1951632627}
   - {fileID: 2032175414}
   - {fileID: 1723592789}
   - {fileID: 172411291}
