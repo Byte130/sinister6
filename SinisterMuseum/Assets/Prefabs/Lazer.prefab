@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f3aa2cddac44db48914dab7fdba0402, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RemoveTimeLazer
-  Lazer: {fileID: 0}
+  Lazer: {fileID: 1244616683514828438}
   SpawnTimer: 0
   MaxSpawnTime: 20
 --- !u!1001 &3773688990074831212
