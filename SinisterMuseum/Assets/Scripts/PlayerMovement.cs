@@ -361,7 +361,7 @@ public class PlayerMovement : MonoBehaviour
 
 
             // Spawn gem slightly in front of player
-            Vector3 spawnPos = transform.position + transform.forward * 1f;
+            Vector3 spawnPos = transform.position + transform.forward * 0f;
             GameObject thrownGem = Instantiate(gemPrefab, spawnPos, Quaternion.identity);
             Rigidbody gemRb = thrownGem.GetComponent<Rigidbody>();
 
