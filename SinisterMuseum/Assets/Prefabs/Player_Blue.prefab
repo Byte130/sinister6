@@ -1913,6 +1913,7 @@ MonoBehaviour:
   team: 0
   hasGem: 0
   gemPrefab: {fileID: 1815029077264608590, guid: 77406e2850f33e94aac5a6610e14e366, type: 3}
+  heldGemPrefab: {fileID: 223995473126954682, guid: a348aa1e7c840244d8ef7f695b20eece, type: 3}
   throwForce: 20
   ThrowArcUp: 0.5
   basespeed: 5

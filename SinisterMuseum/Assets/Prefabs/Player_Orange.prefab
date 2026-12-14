@@ -223,6 +223,7 @@ MonoBehaviour:
   team: 0
   hasGem: 0
   gemPrefab: {fileID: 1815029077264608590, guid: 77406e2850f33e94aac5a6610e14e366, type: 3}
+  heldGemPrefab: {fileID: 223995473126954682, guid: a348aa1e7c840244d8ef7f695b20eece, type: 3}
   throwForce: 20
   ThrowArcUp: 0.5
   basespeed: 5
@@ -408,7 +409,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6068257499701947499}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 697fc230ad1024c438614dc2ce6601c9, type: 2}
   m_CullingMode: 0

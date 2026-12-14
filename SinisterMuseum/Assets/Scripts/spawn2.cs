@@ -18,7 +18,7 @@ public class spawn2 : MonoBehaviour
             if (i < playerManager.players.Count)
             {
                 playerManager.players[i].transform.position = spawnpoints[i].transform.position;
-                playerManager.players[i].transform.rotation = spawnpoints[i].transform.rotation;
+                //playerManager.players[i].transform.rotation = spawnpoints[i].transform.rotation;
                 Debug.Log($"Player {i} teleported to {spawnpoints[i].name}");   
                 // Turn off hasGem or call reset method
                 playerManager.players[i].GetComponent<PlayerMovement>()?.ResetPlayer(); 

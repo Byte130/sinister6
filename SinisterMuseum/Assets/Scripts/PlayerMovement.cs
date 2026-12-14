@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Gem+throw")]
     public bool hasGem = false;
     [SerializeField] private GameObject gemPrefab;
+    private GameObject heldGem;
 
     [Header("Throwing")]
     public float throwForce = 20f;
@@ -150,7 +151,46 @@ public class PlayerMovement : MonoBehaviour
             dashCooldownTimer = 0f;
             canDash = true;
         }
+
+        UpdateHeldGem();
     }
+
+    private void UpdateHeldGem()
+    {
+        if (hasGem)
+        {
+            if (heldGem == null && gemPrefab != null)
+            {
+                heldGem = Instantiate(gemPrefab, transform);
+                heldGem.transform.localPosition = new Vector3(0f, 1f, 0f);
+                heldGem.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+
+                gemThrown thrownGem = heldGem.GetComponent<gemThrown>();
+                if (thrownGem != null)
+                {
+                    thrownGem.enabled = false;
+                }
+
+                Rigidbody heldGemRigidbody = heldGem.GetComponent<Rigidbody>();
+                if (heldGemRigidbody != null)
+                {
+                    heldGemRigidbody.isKinematic = true;
+                    heldGemRigidbody.useGravity = false;
+                }
+
+                foreach (Collider heldGemCollider in heldGem.GetComponentsInChildren<Collider>())
+                {
+                    heldGemCollider.enabled = false;
+                }
+            }
+        }
+        else if (heldGem != null)
+        {
+            Destroy(heldGem);
+            heldGem = null;
+        }
+    }
+
     private void FixedUpdate()
     {
 
@@ -423,6 +463,8 @@ public class PlayerMovement : MonoBehaviour
         canDash = true;
         currentStamina = maxStamina;
     }
+
+    
 
 
     private void OnDrawGizmosSelected()
