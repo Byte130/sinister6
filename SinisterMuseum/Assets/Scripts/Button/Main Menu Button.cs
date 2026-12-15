@@ -16,11 +16,11 @@ public class MainMenuButton : MonoBehaviour
 
     void Update()
     {
-        // Check for gamepad button press (A button) using new Input System
-        if (Gamepad.current != null && Gamepad.current.aButton.wasPressedThisFrame)
-        {
-            OnButtonPressed();
-        }
+        //// Check for gamepad button press (A button) using new Input System
+        //if (Gamepad.current != null && Gamepad.current.aButton.wasPressedThisFrame)
+        //{
+        //    OnButtonPressed();
+        //}
     }
 
     public void OnButtonPressed()

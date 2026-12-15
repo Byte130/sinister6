@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+
 public class ReStartButton : MonoBehaviour
 {
     private Button btn;
@@ -16,10 +17,10 @@ public class ReStartButton : MonoBehaviour
     void Update()
     {
         // Check for gamepad button press (A button) using new Input System
-        if (Gamepad.current != null && Gamepad.current.aButton.wasPressedThisFrame)
-        {
-            OnButtonPressed();
-        }
+        //if (Gamepad.current != null && Gamepad.current.aButton.wasPressedThisFrame)
+        //{
+        //    OnButtonPressed();
+        //}
     }
 
     public void OnButtonPressed()
