@@ -178,7 +178,7 @@ Transform:
   m_GameObject: {fileID: 13692157}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -15.93, y: 0, z: 15.26}
+  m_LocalPosition: {x: -15.96, y: 0, z: 9.36}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2786,7 +2786,7 @@ Transform:
   m_GameObject: {fileID: 1164418430}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.08, y: 0, z: 16.06}
+  m_LocalPosition: {x: 8.27, y: 0, z: 9.36}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2908,7 +2908,7 @@ Transform:
   m_GameObject: {fileID: 1223555730}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -16.51, y: 0, z: 5.25}
+  m_LocalPosition: {x: -15.96, y: 0, z: 6.44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3458,7 +3458,7 @@ Transform:
   m_GameObject: {fileID: 1463380382}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.32, y: 0, z: 4.92}
+  m_LocalPosition: {x: 8.27, y: 0, z: 6.44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3624,7 +3624,7 @@ Transform:
   m_GameObject: {fileID: 1660536362}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.05, y: 1, z: -11.11}
+  m_LocalPosition: {x: 3.05, y: 1, z: -12.27}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4748,8 +4748,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 32.15079, y: 1.0642519, z: 27.655556}
+  m_Center: {x: 12.074438, y: 6.8391776, z: 9.39333}
 --- !u!1001 &2021976240
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5514,10 +5514,10 @@ Transform:
   - {fileID: 871522759}
   - {fileID: 5379939460655916182}
   - {fileID: 934195442}
+  - {fileID: 325248848}
   - {fileID: 2026803000049744826}
   - {fileID: 965658999}
   - {fileID: 228834164}
-  - {fileID: 325248848}
   - {fileID: 2011355490}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

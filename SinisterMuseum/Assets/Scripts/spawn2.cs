@@ -40,8 +40,18 @@ public class spawn2 : MonoBehaviour
             if (i < spawnpoints.Count && playerObject != null)
             {
                 Transform spawnPoint = spawnpoints[i].transform;
-                playerObject.transform.position = spawnPoint.position;
-                playerObject.transform.rotation = spawnPoint.rotation;
+                var rb = playerObject.GetComponent<Rigidbody>();
+                if (rb != null)
+                {
+                    rb.position = spawnPoint.position;
+                    rb.rotation = spawnPoint.rotation;
+                    rb.linearVelocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
+                }
+                else
+                {
+                    playerObject.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
+                }
                 FollowTargets follow = FindFirstObjectByType<FollowTargets>();
                 follow.getPlayerTarget(playerObject.transform);
             }
