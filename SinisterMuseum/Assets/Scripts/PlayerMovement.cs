@@ -1,5 +1,5 @@
-using System.Collections;
-using Unity.VisualScripting;
+
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,12 +7,13 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     private PlayerInput playerInput;
-    private Animator animator;
-    [SerializeField] private string currentAnimation = "";
     [SerializeField] private Camera Camera;
     [SerializeField] private Rigidbody rb;
 
     [SerializeField] private bool team;
+    public Animator animator;
+
+
 
     [Header("Gem+throw")]
     public bool hasGem = false;
@@ -82,10 +83,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        animator = GetComponent<Animator>();
-        //ChangeAnimation("Sprint");
         rb = GetComponent<Rigidbody>();
         playerInput = GetComponent<PlayerInput>();
+        animator = GetComponent<Animator>();
         currentGravity = gravity;
         rb.useGravity = false;
 
@@ -98,7 +98,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        CheckAnimations();
 
         moveInput = playerInput.actions["Move"].ReadValue<Vector2>();
         aimInput = playerInput.actions["AimGem"].ReadValue<Vector2>();
@@ -162,6 +161,19 @@ public class PlayerMovement : MonoBehaviour
         }
 
         UpdateHeldGem();
+        UpdateAnimatorParameters();
+    }
+
+    private void UpdateAnimatorParameters()
+    {
+        if (animator == null) return;
+
+        animator.SetBool("IsMoving", moveInput.magnitude > 0.1f);
+        animator.SetBool("IsSprinting", isSprinting && canSprint);
+        animator.SetBool("IsGrounded", IsGrounded());
+        animator.SetBool("HasGem", hasGem);
+        animator.SetBool("IsStunned", isStunned);
+        animator.SetBool("IsDashing", isDashingActive);
     }
 
     private void UpdateHeldGem()
@@ -288,6 +300,10 @@ public class PlayerMovement : MonoBehaviour
         if (jumpRequested && isgrounded)
         {
             rb.AddForce(Vector3.up * Mathf.Sqrt(jumpHeight * -2f * gravity), ForceMode.VelocityChange);
+            if (animator != null)
+            {
+                animator.SetTrigger("Jump");
+            }
             Debug.Log("Jumping");
         }
     }
@@ -324,6 +340,10 @@ public class PlayerMovement : MonoBehaviour
             dashCooldownTimer = dashMaxCooldown;
             isDashingActive = true;
             dashTimer = dashDuration;
+            if (animator != null)
+            {
+                animator.SetTrigger("Dash");
+            }
 
             float dashDistance = sprintSpeed * 10f * dashDuration;
             //RaycastHit hit;
@@ -353,6 +373,10 @@ public class PlayerMovement : MonoBehaviour
             currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
             gameObject.tag = "invinsible";
             invinsibleTimer = maxInvinsibleTimer;
+            if (animator != null)
+            {
+                animator.SetTrigger("Dash");
+            }
         }
         else return;
     }
@@ -397,17 +421,16 @@ public class PlayerMovement : MonoBehaviour
 
         isStunned = true;
         stunnedTimer = maxStunnedTimer;
+        if (animator != null)
+        {
+            animator.SetTrigger("Stun");
+        }
     }
 
     //grounded and moving checks
     public bool IsGrounded()
     {
         return Physics.Raycast(transform.position, Vector3.down, 1.2f);
-    }
-
-    public bool IsMoving()
-    {
-        return playerInput.actions["Move"].ReadValue<Vector2>().magnitude > 0.1f;
     }
 
     public void OnCollisionEnter(Collision collision)
@@ -481,102 +504,7 @@ public class PlayerMovement : MonoBehaviour
     }
 
 
-    public void ChangeAnimation(string animation, float crossFadeTime = 0.2f, float time = 0f)
-    {
-        if (time > 0f)
-        {
-            StartCoroutine(Wait());
-        }
-        else
-        {
-            Validate();
-        }
 
-        IEnumerator Wait()
-        {
-            yield return new WaitForSeconds(time - crossFadeTime);
-            Validate();
-        }
-
-        void Validate()
-        {
-            if (currentAnimation != animation)
-            {
-                currentAnimation = animation;
-
-                if (currentAnimation == "")
-                {
-                    CheckAnimations();
-                }
-
-                animator.CrossFade(animation, crossFadeTime);
-            }
-        }
-    }
-
-    private void CheckAnimations()
-    {
-        if (animator == null)
-        {
-            Debug.LogWarning("Animator component is not assigned.");
-            return;
-        }
-
-        if (currentAnimation == "Jump" || currentAnimation == "Dash" || currentAnimation == "Dash_With_Gem" || currentAnimation == "Stun")
-        {
-            Debug.LogWarning("Current animation is not assigned.");
-            return;
-        }
-
-        if (!hasGem)
-        {
-            if (isStunned)
-            {
-                ChangeAnimation("Stun");
-            }
-            else if (isDashingActive)
-            {
-                ChangeAnimation("Dash");
-            }
-            else if (IsMoving())
-            {
-                if (isSprinting && canSprint)
-                {
-                    ChangeAnimation("Sprint");
-                }
-                else
-                {
-                    ChangeAnimation("Walk");
-                }
-            }
-            else if (!IsGrounded())
-            {
-                ChangeAnimation("Jump");
-            }
-        }
-        else
-        {
-            if (isStunned)
-            {
-                ChangeAnimation("Stun");
-            }
-            else if (isDashingActive)
-            {
-                ChangeAnimation("Dash_With_Gem");
-            }
-            else if (IsMoving())
-            {
-                if (isSprinting && canSprint)
-                {
-                    ChangeAnimation("Sprint_With_Gem");
-                }
-            }
-            else if (!IsGrounded())
-            {
-                ChangeAnimation("Jump_With_Gem");
-            }
-        }
-    }
 
     private void OnDrawGizmosSelected()
     {
