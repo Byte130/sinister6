@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] public float timeLimit;
 
 
-    public GameObject PauseMenu;
+   
 
     void Start()
     {
@@ -17,7 +17,7 @@ public class GameManager : MonoBehaviour
         {
             clockRotation.GetRotateTime(timeLimit);
         }
-        PauseMenu.SetActive(false);
+        
     }
 
     void Update()
