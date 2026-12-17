@@ -22,7 +22,7 @@ ModelImporter:
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 1
+    animationCompression: 3
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -83,7 +83,157 @@ ModelImporter:
   humanDescription:
     serializedVersion: 3
     human: []
-    skeleton: []
+    skeleton:
+    - name: No_Mask_Character_Base_Model_Finish(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Armature
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Spine
+      parentName: Armature
+      position: {x: -0, y: 0, z: 0.0050591384}
+      rotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Head
+      parentName: Spine
+      position: {x: -0, y: 0.0049408614, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Head_end
+      parentName: Head
+      position: {x: -0, y: 0.009361175, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Shoulder.L
+      parentName: Spine
+      position: {x: -0, y: 0.0049408614, z: 0}
+      rotation: {x: 0.00000065565115, y: -0.0000004768372, z: -0.7758493, w: -0.6309183}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1}
+    - name: Shoulder.L_end
+      parentName: Shoulder.L
+      position: {x: -0, y: 0.0026284212, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hand.L
+      parentName: Spine
+      position: {x: 0.0062010502, y: 0.004641991, z: 3.8061002e-11}
+      rotation: {x: 0.000000096354185, y: 0.00000006976538, z: -0.79485595, w: 0.6067982}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hand.L_end
+      parentName: Hand.L
+      position: {x: -0, y: 0.0024858536, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Shoulder.R
+      parentName: Spine
+      position: {x: -0, y: 0.0049408614, z: 0}
+      rotation: {x: 0.00000065565115, y: 0.0000004768372, z: 0.7758493, w: -0.6309183}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1}
+    - name: Shoulder.R_end
+      parentName: Shoulder.R
+      position: {x: -0, y: 0.0026284212, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hand.R
+      parentName: Spine
+      position: {x: -0.0062010502, y: 0.004641991, z: 3.8061002e-11}
+      rotation: {x: 0.000000096354185, y: -0.00000006976538, z: 0.79485595, w: 0.6067982}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hand.R_end
+      parentName: Hand.R
+      position: {x: -0, y: 0.0024858536, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: leg.L
+      parentName: Armature
+      position: {x: 0.00150359, y: -6.369592e-10, z: 0.0048877927}
+      rotation: {x: -0.5, y: 0.50000006, z: -0.49999994, w: 0.49999997}
+      scale: {x: 0.99999994, y: 0.9999998, z: 0.9999999}
+    - name: leg.L_end
+      parentName: leg.L
+      position: {x: -0, y: 0.0045693857, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: leg.R
+      parentName: Armature
+      position: {x: -0.00150359, y: -6.369592e-10, z: 0.0048877927}
+      rotation: {x: 0.5, y: 0.50000006, z: -0.49999994, w: -0.49999997}
+      scale: {x: 0.99999994, y: 0.9999998, z: 0.9999999}
+    - name: leg.R_end
+      parentName: leg.R
+      position: {x: -0, y: 0.0045693857, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bag
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: 0.0017625405, y: 0.72725475, z: 0.26812753}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Button_Bag
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: 0.00029454308, y: 0.7706643, z: 0.43983042}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Button_pocket
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: 0.20845325, y: 0.86215603, z: -0.20588395}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Hood
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: -0.000121832825, y: 1.1184188, z: -0.17148927}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Hood rings
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: -0.0010824733, y: 1.0376381, z: -0.21578355}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Left_Hand
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: 0.73743856, y: 0.9371317, z: -0.009004331}
+      rotation: {x: -0.6532815, y: -0.27059805, z: 0.27059805, w: 0.65328145}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Right_Hand
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: -0.7355375, y: 0.9371317, z: -0.009004331}
+      rotation: {x: -0.6532815, y: 0.27059805, z: -0.27059805, w: 0.65328145}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Rits
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: 0.0017445568, y: 0.8499587, z: -0.23400497}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Rits_Pocket_L
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: 0.2382439, y: 0.56234974, z: -0.26365906}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Rits_Pocket_R
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: -0.22922373, y: 0.5635042, z: -0.26291376}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: body
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: 0.010292685, y: 0.65000325, z: -0.058110237}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: left_leg
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: 0.14728414, y: 0.2738041, z: -0.009004377}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: right_leg
+      parentName: No_Mask_Character_Base_Model_Finish(Clone)
+      position: {x: -0.1453831, y: 0.2738041, z: -0.009004375}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
@@ -94,13 +244,13 @@ ModelImporter:
     globalScale: 1
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 0
+    hasExtraRoot: 1
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0

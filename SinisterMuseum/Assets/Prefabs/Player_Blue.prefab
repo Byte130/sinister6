@@ -1925,8 +1925,9 @@ MonoBehaviour:
   currentStamina: 50
   canSprint: 1
   staminaThreshold: 10
-  staminaDrainRate: 5
+  staminaDrainRate: 2
   staminaRegenRate: 1
+  HasGemPunnisment: 2
   gravity: -9.81
   maxGravity: -25
   gravityIncreaseRate: 1.2

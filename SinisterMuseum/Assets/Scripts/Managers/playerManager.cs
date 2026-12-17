@@ -175,7 +175,7 @@ public class playerManager : MonoBehaviour
     private void EquipMask(GameObject player, GameObject maskPrefab)
     {
         Debug.Log($"Equipping mask {maskPrefab.name} to player {player.name}");
-        Transform maskSlot = player.transform.Find("No_Mask_Character_Base_Model_Finish/MaskSlot");
+        Transform maskSlot = player.transform.Find("No_Mask_Character_Base_Model_Finish/Armature/Spine/Head/Head_end/MaskSlot");
         if (maskSlot != null)
         {
             foreach (Transform child in maskSlot)
