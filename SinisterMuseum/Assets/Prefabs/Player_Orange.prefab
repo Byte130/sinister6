@@ -222,6 +222,7 @@ MonoBehaviour:
   Camera: {fileID: 0}
   rb: {fileID: 4701633847616850010}
   team: 0
+  animator: {fileID: 0}
   hasGem: 0
   gemPrefab: {fileID: 4451337948077683445, guid: 77406e2850f33e94aac5a6610e14e366, type: 3}
   throwForce: 20
@@ -238,7 +239,7 @@ MonoBehaviour:
   staminaThreshold: 10
   staminaDrainRate: 2
   staminaRegenRate: 1
-  HasGemPunnisment: 10
+  HasGemPunnisment: 2
   gravity: -9.81
   maxGravity: -25
   gravityIncreaseRate: 1.2

@@ -75,6 +75,9 @@ public class PlayerMovement : MonoBehaviour
     bool DashingRequest;
     bool jumpRequested;
     bool throwingGemRequested;
+    private bool jumpAnimationRequested;
+    private bool dashAnimationRequested;
+    private bool stunAnimationRequested;
 
     private void Awake()
     {
@@ -85,7 +88,18 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         playerInput = GetComponent<PlayerInput>();
-        animator = GetComponent<Animator>();
+        if (animator == null || !animator.isActiveAndEnabled)
+        {
+            Animator[] childAnimators = GetComponentsInChildren<Animator>(true);
+            foreach (Animator childAnimator in childAnimators)
+            {
+                if (childAnimator.isActiveAndEnabled)
+                {
+                    animator = childAnimator;
+                    break;
+                }
+            }
+        }
         currentGravity = gravity;
         rb.useGravity = false;
 
@@ -167,13 +181,46 @@ public class PlayerMovement : MonoBehaviour
     private void UpdateAnimatorParameters()
     {
         if (animator == null) return;
-
-        animator.SetBool("IsMoving", moveInput.magnitude > 0.1f);
-        animator.SetBool("IsSprinting", isSprinting && canSprint);
+        if (moveInput.magnitude > 0.1f)
+        {
+            animator.SetBool("IsMoving", true);
+        }
+        else if (moveInput.magnitude <= 0.1f)
+        {
+            animator.SetBool("IsMoving", false);
+        }
+        if (isSprinting && canSprint)
+        {
+            animator.SetBool("IsSprinting", true);
+        }
+        else
+        {
+            animator.SetBool("IsSprinting", false);
+        }
         animator.SetBool("IsGrounded", IsGrounded());
         animator.SetBool("HasGem", hasGem);
-        animator.SetBool("IsStunned", isStunned);
-        animator.SetBool("IsDashing", isDashingActive);
+
+        if (stunAnimationRequested)
+        {
+            animator.ResetTrigger("Jump");
+            animator.ResetTrigger("Dash");
+            jumpAnimationRequested = false;
+            dashAnimationRequested = false;
+            animator.SetTrigger("Stun");
+            stunAnimationRequested = false;
+            return;
+        }
+
+        if (jumpAnimationRequested)
+        {
+            animator.SetTrigger("Jump");
+            jumpAnimationRequested = false;
+        }
+        if (dashAnimationRequested)
+        {
+            animator.SetTrigger("Dash");
+            dashAnimationRequested = false;
+        }
     }
 
     private void UpdateHeldGem()
@@ -300,10 +347,7 @@ public class PlayerMovement : MonoBehaviour
         if (jumpRequested && isgrounded)
         {
             rb.AddForce(Vector3.up * Mathf.Sqrt(jumpHeight * -2f * gravity), ForceMode.VelocityChange);
-            if (animator != null)
-            {
-                animator.SetTrigger("Jump");
-            }
+            jumpAnimationRequested = true;
             Debug.Log("Jumping");
         }
     }
@@ -340,10 +384,7 @@ public class PlayerMovement : MonoBehaviour
             dashCooldownTimer = dashMaxCooldown;
             isDashingActive = true;
             dashTimer = dashDuration;
-            if (animator != null)
-            {
-                animator.SetTrigger("Dash");
-            }
+            dashAnimationRequested = true;
 
             float dashDistance = sprintSpeed * 10f * dashDuration;
             //RaycastHit hit;
@@ -373,10 +414,7 @@ public class PlayerMovement : MonoBehaviour
             currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
             gameObject.tag = "invinsible";
             invinsibleTimer = maxInvinsibleTimer;
-            if (animator != null)
-            {
-                animator.SetTrigger("Dash");
-            }
+            dashAnimationRequested = true;
         }
         else return;
     }
@@ -420,11 +458,11 @@ public class PlayerMovement : MonoBehaviour
         rb.constraints = RigidbodyConstraints.FreezeAll;
 
         isStunned = true;
+        isDashingActive = false;
+        dashAnimationRequested = false;
+        jumpAnimationRequested = false;
         stunnedTimer = maxStunnedTimer;
-        if (animator != null)
-        {
-            animator.SetTrigger("Stun");
-        }
+        stunAnimationRequested = true;
     }
 
     //grounded and moving checks
