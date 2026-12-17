@@ -17,10 +17,10 @@ public class StartButton : MonoBehaviour
     void Update()
     {
         // Check for gamepad button press (A button) using new Input System
-        if (Gamepad.current != null && Gamepad.current.aButton.wasPressedThisFrame)
-        {
-            OnButtonPressed();
-        }
+        //if (Gamepad.current != null && Gamepad.current.aButton.wasPressedThisFrame)
+        //{
+          //  OnButtonPressed();
+        //}
     }
 
     public void OnButtonPressed()
