@@ -129,6 +129,7 @@ public class PlayerMovement : MonoBehaviour
         if (!jumpRequested && playerInput.actions["Jump"].WasPressedThisFrame())
         {
             jumpRequested = true;
+            Debug.Log("Jump requested");
         }
         else if (jumpRequested && playerInput.actions["Jump"].WasReleasedThisFrame())
         {
@@ -475,8 +476,23 @@ public class PlayerMovement : MonoBehaviour
     //grounded and moving checks
     public bool IsGrounded()
     {
+        Vector3 checkPosition = transform.position + Vector3.down * 0.75f;
+        const float checkRadius = 0.4f;
         int groundLayerMask = LayerMask.GetMask("ground");
-        return Physics.CheckSphere(transform.position + Vector3.down * 0.75f, 0.4f, groundLayerMask);
+        if (Physics.CheckSphere(checkPosition, checkRadius, groundLayerMask))
+        {
+            return true;
+        }
+
+        foreach (Collider collider in Physics.OverlapSphere(checkPosition, checkRadius))
+        {
+            if (collider.CompareTag("object/wall"))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public void OnCollisionEnter(Collision collision)
