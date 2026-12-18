@@ -17,24 +17,7 @@ public class ActivatePauseMenu : MonoBehaviour
 
         playerInput = GetComponent<PlayerInput>();
 
-        if (playerInput == null)
-        {
-            Debug.LogError("A PlayerInput component must be attached to this GameObject.");
-            return;
-        }
-
-        if (playerInput.actions == null)
-        {
-            Debug.LogError("Assign an Input Actions asset to the PlayerInput component.");
-            return;
-        }
-
         PressInput = playerInput.actions["Pause"];
-
-        if (PressInput == null)
-        {
-            Debug.LogError("The Input Actions asset does not contain an action named 'Pause'.");
-        }
     }   
     
     void Update()
