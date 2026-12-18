@@ -5502,7 +5502,7 @@ GameObject:
   - component: {fileID: 2090157501}
   m_Layer: 0
   m_Name: muuren
-  m_TagString: Untagged
+  m_TagString: object/wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6107,6 +6107,14 @@ PrefabInstance:
     - target: {fileID: 9210323269570779445, guid: bb261617e54343148813d3fb880dd87f, type: 3}
       propertyPath: m_Name
       value: Barrier round platform
+      objectReference: {fileID: 0}
+    - target: {fileID: 9210323269570779445, guid: bb261617e54343148813d3fb880dd87f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9210323269570779445, guid: bb261617e54343148813d3fb880dd87f, type: 3}
+      propertyPath: m_TagString
+      value: Ground
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -475,9 +475,8 @@ public class PlayerMovement : MonoBehaviour
     //grounded and moving checks
     public bool IsGrounded()
     {
-        //return Physics.Raycast(transform.position, Vector3.down, 1.2f);
-
-        return Physics.CheckSphere(transform.position + Vector3.down * 0.1f, 0.5f, LayerMask.GetMask("Ground"));
+        int groundLayerMask = LayerMask.GetMask("ground");
+        return Physics.CheckSphere(transform.position + Vector3.down * 0.75f, 0.4f, groundLayerMask);
     }
 
     public void OnCollisionEnter(Collision collision)
@@ -559,7 +558,7 @@ public class PlayerMovement : MonoBehaviour
         float dashGemStealRadius = 1.5f;
 
         Gizmos.color = new Color(0.5f, 0f, 0.5f);
-        Gizmos.DrawWireSphere(transform.position + Vector3.down * 0.1f, 0.5f);
+        Gizmos.DrawWireSphere(transform.position + Vector3.down * 0.75f, 0.4f);
 
         // Draw stun hitbox (red)
         Gizmos.color = Color.red;

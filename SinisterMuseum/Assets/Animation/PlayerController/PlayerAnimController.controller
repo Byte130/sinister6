@@ -28,7 +28,7 @@ AnimatorState:
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
-  m_CycleOffsetParameter:   
+  m_CycleOffsetParameter: 
   m_TimeParameter: 
 --- !u!114 &-7462202779960731378
 MonoBehaviour:
@@ -123,25 +123,25 @@ AnimatorStateMachine:
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: 7000000000000000001}
-    m_Position: {x: 150, y: -310, z: 0}
+    m_Position: {x: 370, y: -360, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 6230477021503264049}
-    m_Position: {x: 370, y: -110, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: 8711261515708836453}
     m_Position: {x: 590, y: -260, z: 0}
   - serializedVersion: 1
+    m_State: {fileID: 8711261515708836453}
+    m_Position: {x: 1030, y: -360, z: 0}
+  - serializedVersion: 1
     m_State: {fileID: -6687599847077770021}
-    m_Position: {x: 370, y: -210, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: -7263539182700215816}
-    m_Position: {x: 370, y: -160, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: -7531904572849576438}
     m_Position: {x: 590, y: -310, z: 0}
   - serializedVersion: 1
-    m_State: {fileID: -724373644098067274}
+    m_State: {fileID: -7263539182700215816}
     m_Position: {x: 370, y: -260, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: -7531904572849576438}
+    m_Position: {x: 810, y: -360, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: -724373644098067274}
+    m_Position: {x: 590, y: -360, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1086067612063183372}
     m_Position: {x: 370, y: -310, z: 0}
@@ -154,9 +154,9 @@ AnimatorStateMachine:
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: 170, y: -270, z: 0}
-  m_EntryPosition: {x: 170, y: -310, z: 0}
-  m_ExitPosition: {x: 170, y: -230, z: 0}
+  m_AnyStatePosition: {x: 190, y: -320, z: 0}
+  m_EntryPosition: {x: 190, y: -360, z: 0}
+  m_ExitPosition: {x: 190, y: -280, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: 7000000000000000001}
 --- !u!114 &-1647826157555843463
@@ -250,14 +250,13 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 1
     m_ConditionEvent: Stun
-      m_EventTreshold: 0
-    m_DstStateMachine: {fileID: 0}
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -724373644098067274}
   m_Solo: 0
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.05
   m_TransitionDuration: 0.05
   m_TransitionOffset: 0
   m_ExitTime: 0.75
@@ -562,8 +561,8 @@ AnimatorStateTransition:
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
@@ -590,8 +589,8 @@ AnimatorStateTransition:
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
@@ -621,8 +620,8 @@ AnimatorStateTransition:
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions: []
   m_DstStateMachine: {fileID: 0}
@@ -643,8 +642,8 @@ AnimatorStateTransition:
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions: []
   m_DstStateMachine: {fileID: 0}
@@ -665,8 +664,8 @@ AnimatorStateTransition:
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
@@ -690,8 +689,8 @@ AnimatorStateTransition:
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions: []
   m_DstStateMachine: {fileID: 0}
@@ -923,35 +922,6 @@ AnimatorStateTransition:
   m_InterruptionSource: 1
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 0
---- !u!1102 &7000000000000000001
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Idle
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions:
-  - {fileID: 5020}
-  - {fileID: 5021}
-  - {fileID: 5022}
-  m_StateMachineBehaviours: []
-  m_Position: {x: 150, y: -310, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 0}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
 --- !u!91 &9100000
 AnimatorController:
   m_ObjectHideFlags: 0
@@ -1051,6 +1021,35 @@ AnimatorState:
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
   m_Motion: {fileID: 7400000, guid: 2ac8abf85178a0645a9f8f3e3c8a26f2, type: 2}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1102 &7000000000000000001
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Idle
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions:
+  - {fileID: 5020}
+  - {fileID: 5021}
+  - {fileID: 5022}
+  m_StateMachineBehaviours: []
+  m_Position: {x: 150, y: -310, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 0}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
