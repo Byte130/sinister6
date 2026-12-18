@@ -463,6 +463,7 @@ public class PlayerMovement : MonoBehaviour
         rb.angularVelocity = Vector3.zero;
         rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotation;
 
+
         isStunned = true;
         isDashingActive = false;
         dashAnimationRequested = false;
@@ -474,7 +475,9 @@ public class PlayerMovement : MonoBehaviour
     //grounded and moving checks
     public bool IsGrounded()
     {
-        return Physics.Raycast(transform.position, Vector3.down, 1.2f);
+        //return Physics.Raycast(transform.position, Vector3.down, 1.2f);
+
+        return Physics.CheckSphere(transform.position + Vector3.down * 0.1f, 0.5f, LayerMask.GetMask("Ground"));
     }
 
     public void OnCollisionEnter(Collision collision)
@@ -554,6 +557,9 @@ public class PlayerMovement : MonoBehaviour
     {
         float dashStunRadius = 1.5f;
         float dashGemStealRadius = 1.5f;
+
+        Gizmos.color = new Color(0.5f, 0f, 0.5f);
+        Gizmos.DrawWireSphere(transform.position + Vector3.down * 0.1f, 0.5f);
 
         // Draw stun hitbox (red)
         Gizmos.color = Color.red;
