@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 public class ActivatePauseMenu : MonoBehaviour
 {
     private PlayerInput playerInput;
@@ -12,27 +13,55 @@ public class ActivatePauseMenu : MonoBehaviour
 
     void Start()
     {
+        if (PauseMenu == null)
+        {
+            Debug.LogError("PauseMenu has not been assigned in the Inspector.");
+            return;
+        }
+
         PauseMenu.SetActive(false);
+
+        playerInput = GetComponent<PlayerInput>();
+
+        if (playerInput == null)
+        {
+            Debug.LogError("A PlayerInput component must be attached to this GameObject.");
+            return;
+        }
+
+        if (playerInput.actions == null)
+        {
+            Debug.LogError("Assign an Input Actions asset to the PlayerInput component.");
+            return;
+        }
+
+        PressInput = playerInput.actions["Pause"];
+
+        if (PressInput == null)
+        {
+            Debug.LogError("The Input Actions asset does not contain an action named 'Pause'.");
+        }
     }   
     
     void Update()
     {
-        PressInput = playerInput.actions["Move"];
-
-        if (isPaused == false)
+        if (PressInput == null || !PressInput.WasPressedThisFrame())
         {
-            PauseMenu.SetActive(true);
-            Time.timeScale = 0;
-            isPaused = true;
-            DoSelectedGameObject();
+           return;
         }
-
-        if ( isPaused == true)
-        {
-            PauseMenu.SetActive(false);
-            Time.timeScale = 1;
-            isPaused = false;
-        }
+            if (!isPaused)
+            {
+                PauseMenu.SetActive(true);
+                Time.timeScale = 0;
+                isPaused = true;
+                DoSelectedGameObject();
+            }
+            else  
+            {
+                PauseMenu.SetActive(false);
+                Time.timeScale = 1;
+                isPaused = false;
+            }
     }
 
     private void DoSelectedGameObject()
