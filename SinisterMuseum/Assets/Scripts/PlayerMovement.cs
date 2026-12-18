@@ -61,6 +61,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float maxStunnedTimer = 1f;
     [SerializeField] private float stunnedTimer;
     [SerializeField] private float dashDuration = 0.3f;
+    [SerializeField] private float dashDistance = 8f;
     [SerializeField] private float dashTimer;
     [SerializeField] private bool isDashingActive = false;
     [SerializeField] private Vector3 dashDirection;
@@ -273,16 +274,6 @@ public class PlayerMovement : MonoBehaviour
         // Read input from this player's PlayerInput
 
 
-        // Update dash timer
-        if (isDashingActive)
-        {
-            dashTimer -= Time.deltaTime;
-            if (dashTimer <= 0f)
-            {
-                isDashingActive = false;
-            }
-        }
-
         //gravity during jump
         if (!IsGrounded())
         {
@@ -334,6 +325,19 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
+        if (isDashingActive)
+        {
+            float dashSpeed = dashDistance / dashDuration;
+            Vector3 dashVelocity = dashDirection * dashSpeed;
+            rb.linearVelocity = new Vector3(dashVelocity.x, rb.linearVelocity.y, dashVelocity.z);
+
+            dashTimer -= Time.fixedDeltaTime;
+            if (dashTimer <= 0f)
+            {
+                isDashingActive = false;
+            }
+        }
+
         //throw gem logic
         if (throwingGemRequested)
         {
@@ -382,17 +386,16 @@ public class PlayerMovement : MonoBehaviour
                 dashDirection = lastMoveDirection;
             }
 
-            rb.AddForce(dashDirection * sprintSpeed * 10f, ForceMode.VelocityChange);
+            dashDuration = GetDashAnimationDuration("Dash");
+            dashTimer = dashDuration;
             currentStamina -= 10f;
             currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
             canDash = false;
             dashCooldownTimer = dashMaxCooldown;
             isDashingActive = true;
-            dashTimer = dashDuration;
             jumpAnimationRequested = false;
             dashAnimationRequested = true;
 
-            float dashDistance = sprintSpeed * 10f * dashDuration;
             //RaycastHit hit;
 
             //if (Physics.Raycast(transform.position, dashDirection, out hit, dashDistance))
@@ -411,11 +414,36 @@ public class PlayerMovement : MonoBehaviour
         else return;
     }
 
+    private float GetDashAnimationDuration(string clipName)
+    {
+        if (animator != null && animator.runtimeAnimatorController != null)
+        {
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == clipName)
+                {
+                    return Mathf.Max(0.01f, clip.length);
+                }
+            }
+        }
+
+        return Mathf.Max(0.01f, dashDuration);
+    }
+
     public void specialdash(Vector2 moveInput)
     {
 
         if (currentStamina > 10f && CompareTag("Player"))
         {
+            dashDirection = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
+            if (dashDirection.magnitude < 0.1f)
+            {
+                dashDirection = lastMoveDirection;
+            }
+
+            dashDuration = GetDashAnimationDuration("Dash_With_Gem");
+            dashTimer = dashDuration;
+            isDashingActive = true;
             currentStamina -= 10f;
             currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
             gameObject.tag = "invinsible";
