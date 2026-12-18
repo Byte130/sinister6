@@ -211,15 +211,19 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        if (dashAnimationRequested)
+        {
+            animator.ResetTrigger("Jump");
+            jumpAnimationRequested = false;
+            animator.SetTrigger("Dash");
+            dashAnimationRequested = false;
+            return;
+        }
+
         if (jumpAnimationRequested)
         {
             animator.SetTrigger("Jump");
             jumpAnimationRequested = false;
-        }
-        if (dashAnimationRequested)
-        {
-            animator.SetTrigger("Dash");
-            dashAnimationRequested = false;
         }
     }
 
@@ -384,6 +388,7 @@ public class PlayerMovement : MonoBehaviour
             dashCooldownTimer = dashMaxCooldown;
             isDashingActive = true;
             dashTimer = dashDuration;
+            jumpAnimationRequested = false;
             dashAnimationRequested = true;
 
             float dashDistance = sprintSpeed * 10f * dashDuration;
@@ -414,6 +419,7 @@ public class PlayerMovement : MonoBehaviour
             currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
             gameObject.tag = "invinsible";
             invinsibleTimer = maxInvinsibleTimer;
+            jumpAnimationRequested = false;
             dashAnimationRequested = true;
         }
         else return;
@@ -453,9 +459,9 @@ public class PlayerMovement : MonoBehaviour
 
     public void getStunned()
     {
-        rb.linearVelocity = Vector3.zero;
+        rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
         rb.angularVelocity = Vector3.zero;
-        rb.constraints = RigidbodyConstraints.FreezeAll;
+        rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotation;
 
         isStunned = true;
         isDashingActive = false;
