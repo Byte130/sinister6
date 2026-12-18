@@ -4,14 +4,18 @@ using System.Collections;
 public class gemThrown : MonoBehaviour
 {
     private Rigidbody rb;
+    private Collider gemCollider;
     private float sphereRadius = 1f;
     [SerializeField] private float GemInAirMultiplier = 3f;
     private bool isInAir = false;
     private bool canPickUpGem = false;
 
+    private Vector3 ColliderCenter => gemCollider != null ? gemCollider.bounds.center : transform.position;
+
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
+        gemCollider = GetComponent<Collider>();
         StartCoroutine(EnablePickup());
         FollowTargets followTargets = Camera.main.GetComponent<FollowTargets>();
         followTargets.AddTarget(transform);
@@ -29,7 +33,7 @@ public class gemThrown : MonoBehaviour
             return;
 
         isInAir = true;
-        Collider[] colliders = Physics.OverlapSphere(transform.position, sphereRadius);
+        Collider[] colliders = Physics.OverlapSphere(ColliderCenter, sphereRadius);
 
         foreach (Collider collider in colliders)
         {
@@ -41,7 +45,7 @@ public class gemThrown : MonoBehaviour
         }
 
         float detectionRadius = isInAir ? sphereRadius * GemInAirMultiplier : sphereRadius;
-        Collider[] detectionColliders = Physics.OverlapSphere(transform.position, detectionRadius);
+        Collider[] detectionColliders = Physics.OverlapSphere(ColliderCenter, detectionRadius);
 
         foreach (Collider collider in detectionColliders)
         {
@@ -61,12 +65,12 @@ public class gemThrown : MonoBehaviour
     void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(transform.position, sphereRadius);
+        Gizmos.DrawWireSphere(ColliderCenter, sphereRadius);
 
         if (isInAir)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, sphereRadius * GemInAirMultiplier);
+            Gizmos.DrawWireSphere(ColliderCenter, sphereRadius * GemInAirMultiplier);
         }
     }
 }
