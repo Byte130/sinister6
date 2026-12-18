@@ -1619,9 +1619,9 @@ MonoBehaviour:
   - {fileID: 1974195008}
   - {fileID: 639954240}
   cosmeticMasks:
-  - {fileID: 2933163951997037486, guid: 30355f8e69d43d34bbcb08e78a7d40b5, type: 3}
+  - {fileID: 6068937634367262916, guid: f93d98ee5a4e72e438f75b999b0f448a, type: 3}
   - {fileID: 4348618421049341377, guid: 269f39f7bac184e4a948dadf71f15ca4, type: 3}
-  - {fileID: 3209341783877231575, guid: d8e1d6de86ba5ac4cb77e5e4988c6924, type: 3}
+  - {fileID: 7846805519960340317, guid: c6c416e79a689844793631b425e83931, type: 3}
   - {fileID: 6722339435606846184, guid: 22689f71da8e05848bfaa74fd0d541ae, type: 3}
   spawns: 0
   maxPlayers: 4
