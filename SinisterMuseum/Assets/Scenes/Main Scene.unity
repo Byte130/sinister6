@@ -3176,12 +3176,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3090235118825370500, guid: 77406e2850f33e94aac5a6610e14e366, type: 3}
+      propertyPath: m_Mass
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3090235118825370500, guid: 77406e2850f33e94aac5a6610e14e366, type: 3}
       propertyPath: m_ImplicitCom
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3090235118825370500, guid: 77406e2850f33e94aac5a6610e14e366, type: 3}
+      propertyPath: m_LinearDamping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3090235118825370500, guid: 77406e2850f33e94aac5a6610e14e366, type: 3}
+      propertyPath: m_AngularDamping
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3930944194764515407, guid: 77406e2850f33e94aac5a6610e14e366, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.724
+      value: -2.302
       objectReference: {fileID: 0}
     - target: {fileID: 3930944194764515407, guid: 77406e2850f33e94aac5a6610e14e366, type: 3}
       propertyPath: m_LocalPosition.y
